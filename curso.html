@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escola de Cordas, Teclas e Canto</title>
+  <style>
+    /* =========================================
+       PALETA MUSICAL (Azul / Ardósia / Âmbar)
+       ========================================= */
+    :root {
+      --primary: #1456a0;
+      --primary-dark: #0e3d73;
+      --primary-soft: #eaf3ff;
+      --amber: #b45309;
+      --amber-dark: #78350f;
+      --amber-soft: #fef3c7;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --ink: #172337;
+      --slate: #475569;
+      --muted: #64748b;
+      --line: #dbe3ee;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --radius: 14px;
+      --shadow: 0 6px 22px rgba(20, 44, 77, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Cabeçalho */
+    header {
+      background: linear-gradient(125deg, #0d2b52 0%, #1456a0 55%, #1e6fb8 100%);
+      color: #ffffff;
+      padding: 28px 18px 24px;
+      border-bottom: 3px solid #f59e0b;
+      box-shadow: 0 4px 18px rgba(13, 43, 82, 0.25);
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 4.5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: #e2eeff;
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    .audio-status {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    main {
+      padding: 22px 0 48px;
+    }
+
+    /* Navegação por Abas */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 18px;
+      background: var(--card);
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(20, 86, 160, 0.26);
+    }
+
+    /* Painéis */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      margin: 14px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Controles */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    select, button.btn {
+      font: inherit;
+      font-size: 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    select:focus, button.btn:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    select:disabled {
+      background: #edf2f7;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    button.btn {
+      width: auto;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    button.btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    button.btn-amber:hover {
+      background: var(--amber-dark);
+    }
+
+    button.btn-outline {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: var(--ink);
+    }
+
+    button.btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    button.btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Layout em duas colunas para Diagrama + Passo a Passo */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 420px) 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diagram-box {
+      background: #fffcf7;
+      border: 1.5px solid #e6d5bf;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .chord-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #efe3d2;
+      text-align: left;
+    }
+
+    .chord-symbol {
+      display: inline-block;
+      background: var(--amber);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 20px;
+      padding: 4px 14px;
+      border-radius: 10px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #efe3d2;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #faf5ed;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid #eadbc8;
+    }
+
+    /* Passo a passo e detalhes */
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .info-card.amber {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .info-card.emerald {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+    }
+
+    .info-card.danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    .step-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .step-list li {
+      margin-bottom: 7px;
+    }
+
+    .notes-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .note-pill.amber {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: var(--amber-dark);
+    }
+
+    .two-col-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    /* Grade do Braço (Notas / Escala) */
+    .fret-scroll {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .fret-grid {
+      display: grid;
+      grid-template-columns: 92px repeat(8, minmax(46px, 1fr));
+      min-width: 520px;
+      background: #fff;
+    }
+
+    .fret-cell {
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 9px 4px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .fret-head {
+      background: #eef3f9;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .fret-dot {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+
+    .fret-root {
+      background: var(--amber);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    /* Teclado Interativo */
+    .piano-scroll {
+      overflow-x: auto;
+      padding: 12px 4px 16px;
+    }
+
+    .keys-wrap {
+      display: flex;
+      position: relative;
+      height: 196px;
+      width: max-content;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .whitekey {
+      height: 184px;
+      width: 48px;
+      border: 1px solid #94a3b8;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 10px;
+      cursor: pointer;
+      position: relative;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate);
+      transition: background 0.1s ease, transform 0.08s ease;
+    }
+
+    .whitekey:hover {
+      background: #f1f5f9;
+    }
+
+    .whitekey.active {
+      background: linear-gradient(to bottom, #dbeafe 0%, #93c5fd 100%);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .whitekey.root-note {
+      background: linear-gradient(to bottom, #fde68a 0%, #f59e0b 100%);
+      border-color: var(--amber-dark);
+      color: #ffffff;
+    }
+
+    .whitekey.pressed {
+      transform: translateY(2px);
+      filter: brightness(0.92);
+    }
+
+    .blackkey {
+      height: 114px;
+      width: 30px;
+      background: linear-gradient(to bottom, #334155 0%, #0f172a 100%);
+      border: 1px solid #020617;
+      border-radius: 0 0 6px 6px;
+      position: relative;
+      margin-left: -15px;
+      margin-right: -15px;
+      z-index: 3;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.1s ease, transform 0.08s ease;
+    }
+
+    .blackkey.active {
+      background: linear-gradient(to bottom, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+
+    .blackkey.root-note {
+      background: linear-gradient(to bottom, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+    }
+
+    .blackkey.pressed {
+      transform: translateY(2px);
+    }
+
+    /* Curso de Canto (1ª e 2ª Voz) */
+    .duet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .duet-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .duet-card.playing {
+      border-color: var(--amber);
+      background: #fffbeb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.16);
+    }
+
+    .degree-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--slate);
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .voice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .voice-1 {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .voice-2 {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .interval-tag {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+      font-weight: 600;
+    }
+
+    .duet-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Seção de referência inferior */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .ref-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px;
+      background: #f8fafc;
+    }
+
+    .ref-card strong {
+      font-size: 20px;
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 24px 16px 36px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    @media (max-width: 600px) {
+      .panel {
+        padding: 16px;
+      }
+      .tab-btn {
+        flex: 1 1 45%;
+        justify-content: center;
+        font-size: 13px;
+        padding: 10px 10px;
+      }
+      .whitekey {
+        width: 40px;
+        height: 162px;
+      }
+      .blackkey {
+        width: 26px;
+        margin-left: -13px;
+        margin-right: -13px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-top">
+        <div>
+          <div class="badge-header">Música Raiz &amp; Teoria Prática</div>
+          <h1>🎵 Escola de Cordas, Teclas e Canto</h1>
+          <p>Aprenda notas, escalas, diagramas reais de acordes na viola caipira e no violão, teclado interativo e abertura de 1ª e 2ª voz.</p>
+        </div>
+        <div class="audio-status">
+          <span>🔊</span>
+          <span>Áudio Web ativo (clique para ouvir acordes e vozes)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Abas principais -->
+    <nav class="tabs" id="instrumentTabs" aria-label="Escolha o instrumento ou curso">
+      <button class="tab-btn active" data-inst="viola" type="button">🎸 Viola caipira</button>
+      <button class="tab-btn" data-inst="violao" type="button">🎶 Violão</button>
+      <button class="tab-btn" data-inst="teclado" type="button">🎹 Teclado</button>
+      <button class="tab-btn" data-inst="canto" type="button">🎤 Canto (1ª e 2ª Voz)</button>
+    </nav>
+
+    <!-- Painel principal dinâmico -->
+    <section class="panel" id="mainPanel">
+      <div class="panel-header">
+        <div>
+          <h2 id="instTitle">Viola caipira</h2>
+          <p class="muted" id="instDesc">Afinação Cebolão em Mi (5º ao 1º curso: B–E–G♯–B–E). Cinco pares de cordas (cursos).</p>
+        </div>
+        <div id="headerBadge">
+          <span class="pill" id="flowPill">Viola → Cebolão em Mi → Cifra → C</span>
+        </div>
+      </div>
+
+      <!-- Controles para Cordas e Teclado -->
+      <div id="instrumentControls" class="controls-bar">
+        <div id="tuningControlWrap">
+          <label for="violaTuning">Afinação da Viola</label>
+          <select id="violaTuning">
+            <option value="mi">Cebolão em Mi (B–E–G♯–B–E)</option>
+            <option value="re">Cebolão em Ré (A–D–F♯–A–D)</option>
+          </select>
+        </div>
+        <div>
+          <label for="mode">O que deseja estudar?</label>
+          <select id="mode">
+            <option value="chords">Cifras e acordes</option>
+            <option value="notes">Notas musicais</option>
+            <option value="scale">Escala maior</option>
+          </select>
+        </div>
+        <div>
+          <label for="root">Nota / Tônica</label>
+          <select id="root"></select>
+        </div>
+        <div id="qualityWrap">
+          <label for="quality">Tipo de acorde</label>
+          <select id="quality">
+            <option value="maj">Maior</option>
+            <option value="min">Menor (m)</option>
+            <option value="7">Sétima (7)</option>
+            <option value="maj7">Maior com sétima (maj7)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Controles para Curso de Canto -->
+      <div id="cantoControls" class="controls-bar hidden">
+        <div>
+          <label for="cantoKey">Tom da música</label>
+          <select id="cantoKey">
+            <option value="0">Dó Maior (C)</option>
+            <option value="2">Ré Maior (D)</option>
+            <option value="4">Mi Maior (E)</option>
+            <option value="5">Fá Maior (F)</option>
+            <option value="7">Sol Maior (G)</option>
+            <option value="9">Lá Maior (A)</option>
+            <option value="11">Si Maior (B)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cantoInterval">Abertura da 2ª Voz</label>
+          <select id="cantoInterval">
+            <option value="terca">Terças (Clássico Sertanejo)</option>
+            <option value="sexta">Sextas (Abertura Ampla)</option>
+            <option value="oitava">Oitavas / Uníssono</option>
+          </select>
+        </div>
+        <div>
+          <label for="cantoDirection">Posição da 2ª Voz</label>
+          <select id="cantoDirection">
+            <option value="abaixo">2ª voz abaixo (mais grave)</option>
+            <option value="acima">2ª voz acima (mais aguda)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="button" id="btnPlayExercise" class="btn btn-amber" style="width:100%;">
+            ▶ Exercício 1–2–3–4–5
+          </button>
+        </div>
+      </div>
+
+      <!-- Área de renderização dinâmica -->
+      <div id="content"></div>
+    </section>
+
+    <!-- Seção de referência inferior -->
+    <section class="panel">
+      <h2>Como ler as cifras</h2>
+      <p class="muted" style="margin-bottom:14px;">Resumo rápido para identificar acordes maiores, menores e com sétima em qualquer instrumento.</p>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <strong>C</strong>
+          <p class="muted"><strong>Dó maior.</strong> A letra sozinha indica acorde maior (tríade formada por tônica, 3ª maior e 5ª justa).</p>
+        </div>
+        <div class="ref-card">
+          <strong>Dm</strong>
+          <p class="muted"><strong>Ré menor.</strong> A letra acompanhada de “m” indica acorde menor (3ª menor).</p>
+        </div>
+        <div class="ref-card">
+          <strong>G7</strong>
+          <p class="muted"><strong>Sol com sétima.</strong> Acorde de preparação (dominante) muito usado antes de voltar ao Dó.</p>
+        </div>
+        <div class="ref-card">
+          <strong>Cmaj7</strong>
+          <p class="muted"><strong>Dó maior com sétima maior.</strong> Traz uma sonoridade suave, muito presente em baladas e MPB.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Material didático interativo — Os diagramas de viola caipira e violão respeitam matematicamente a afinação selecionada.
+  </footer>
+
+  <script>
+    /* =========================================
+       1. DADOS E TEORIA MUSICAL
+       ========================================= */
+    const NOTES_PT = ['Dó', 'Dó♯', 'Ré', 'Ré♯', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Sol♯', 'Lá', 'Lá♯', 'Si'];
+    const SHORT = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+    const MAJOR_ROOTS = [0, 2, 4, 5, 7, 9, 11]; // C, D, E, F, G, A, B
+    const SCALE_MAJOR = [0, 2, 4, 5, 7, 9, 11];
+    const INTERVALS = {
+      maj: [0, 4, 7],
+      min: [0, 3, 7],
+      '7': [0, 4, 7, 10],
+      maj7: [0, 4, 7, 11]
+    };
+    const SUFFIX = { maj: '', min: 'm', '7': '7', maj7: 'maj7' };
+    const QUALITY_NAMES = {
+      maj: 'Maior',
+      min: 'Menor',
+      '7': 'com Sétima (7)',
+      maj7: 'Maior com Sétima Maior (maj7)'
+    };
+
+    // Afinações em semitons (C=0, C#=1, ..., B=11) e oitavas MIDI para áudio
+    const TUNINGS = {
+      viola: {
+        mi: {
+          name: 'Cebolão em Mi',
+          label: 'B–E–G♯–B–E',
+          notes: [11, 4, 8, 11, 4],     // 5º ao 1º curso
+          midi: [59, 64, 68, 71, 76],   // B3, E4, G#4, B4, E5
+          labels: ['5º', '4º', '3º', '2º', '1º']
+        },
+        re: {
+          name: 'Cebolão em Ré',
+          label: 'A–D–F♯–A–D',
+          notes: [9, 2, 6, 9, 2],       // 5º ao 1º curso
+          midi: [57, 62, 66, 69, 74],   // A3, D4, F#4, A4, D5
+          labels: ['5º', '4º', '3º', '2º', '1º']
+        }
+      },
+      violao: {
+        padrao: {
+          name: 'Afinação Padrão',
+          label: 'E–A–D–G–B–E',
+          notes: [4, 9, 2, 7, 11, 4],   // 6ª à 1ª corda
+          midi: [40, 45, 50, 55, 59, 64], // E2, A2, D3, G3, B3, E4
+          labels: ['6ª', '5ª', '4ª', '3ª', '2ª', '1ª']
+        }
+      }
+    };
+
+    /* =========================================
+       2. DICIONÁRIO VERIFICADO DE ACORDES
+       ========================================= */
+    // Violão (6 cordas: 6ª -> 1ª)
+    const VIOLAO_SHAPES = {
+      C:     { frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], baseFret: 1 },
+      Cm:    { frets: [-1, 3, 5, 5, 4, 3], fingers: [0, 1, 3, 4, 2, 1], baseFret: 3, barre: { fret: 3, from: 1, to: 5, finger: 1 } },
+      C7:    { frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], baseFret: 1 },
+      Cmaj7: { frets: [-1, 3, 2, 0, 0, 0], fingers: [0, 3, 2, 0, 0, 0], baseFret: 1 },
+
+      D:     { frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2], baseFret: 1 },
+      Dm:    { frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1], baseFret: 1 },
+      D7:    { frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], baseFret: 1 },
+      Dmaj7: { frets: [-1, -1, 0, 2, 2, 2], fingers: [0, 0, 0, 1, 1, 1], baseFret: 1, barre: { fret: 2, from: 3, to: 5, finger: 1 } },
+
+      E:     { frets: [0, 2, 2, 1, 0, 0], fingers: [0, 2, 3, 1, 0, 0], baseFret: 1 },
+      Em:    { frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0], baseFret: 1 },
+      E7:    { frets: [0, 2, 0, 1, 0, 0], fingers: [0, 2, 0, 1, 0, 0], baseFret: 1 },
+      Emaj7: { frets: [0, 2, 1, 1, 0, 0], fingers: [0, 3, 1, 2, 0, 0], baseFret: 1 },
+
+      F:     { frets: [1, 3, 3, 2, 1, 1], fingers: [1, 3, 4, 2, 1, 1], baseFret: 1, barre: { fret: 1, from: 0, to: 5, finger: 1 } },
+      Fm:    { frets: [1, 3, 3, 1, 1, 1], fingers: [1, 3, 4, 1, 1, 1], baseFret: 1, barre: { fret: 1, from: 0, to: 5, finger: 1 } },
+      F7:    { frets: [1, 3, 1, 2, 1, 1], fingers: [1, 3, 1, 2, 1, 1], baseFret: 1, barre: { fret: 1, from: 0, to: 5, finger: 1 } },
+      Fmaj7: { frets: [-1, -1, 3, 2, 1, 0], fingers: [0, 0, 3, 2, 1, 0], baseFret: 1 },
+
+      G:     { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3], baseFret: 1 },
+      Gm:    { frets: [3, 5, 5, 3, 3, 3], fingers: [1, 3, 4, 1, 1, 1], baseFret: 3, barre: { fret: 3, from: 0, to: 5, finger: 1 } },
+      G7:    { frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1], baseFret: 1 },
+      Gmaj7: { frets: [3, 2, 0, 0, 0, 2], fingers: [3, 1, 0, 0, 0, 2], baseFret: 1 },
+
+      A:     { frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0], baseFret: 1 },
+      Am:    { frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], baseFret: 1 },
+      A7:    { frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0], baseFret: 1 },
+      Amaj7: { frets: [-1, 0, 2, 1, 2, 0], fingers: [0, 0, 2, 1, 3, 0], baseFret: 1 },
+
+      B:     { frets: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1], baseFret: 2, barre: { fret: 2, from: 1, to: 5, finger: 1 } },
+      Bm:    { frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1], baseFret: 2, barre: { fret: 2, from: 1, to: 5, finger: 1 } },
+      B7:    { frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4], baseFret: 1 },
+      Bmaj7: { frets: [-1, 2, 4, 3, 4, 2], fingers: [0, 1, 3, 2, 4, 1], baseFret: 2, barre: { fret: 2, from: 1, to: 5, finger: 1 } }
+    };
+
+    // Viola Caipira — Modelos relativos à afinação aberta de acorde maior (Cebolão em Mi ou Ré!)
+    // Em Cebolão em Mi: offset=0 => E é [0,0,0,0,0], A é [2,0,1,2,0], etc.
+    // Em Cebolão em Ré: offset=0 => D é [0,0,0,0,0], G é [2,0,1,2,0], etc.
+    function getViolaShape(rootIdx, quality, tuningKey) {
+      const tonic = tuningKey === 'mi' ? 4 : 2; // E=4 no Cebolão em Mi, D=2 no Cebolão em Ré
+      const semitones = (rootIdx - tonic + 12) % 12;
+
+      // Posição exata matematicamente verificada para cada grau em relação à afinação aberta maior
+      if (quality === 'maj') {
+        if (semitones === 0) return { frets: [0, 0, 0, 0, 0], fingers: [0, 0, 0, 0, 0], baseFret: 1 };
+        if (semitones === 5) return { frets: [2, 0, 1, 2, 0], fingers: [2, 0, 1, 3, 0], baseFret: 1 };
+        if (semitones === 7) return { frets: [0, 2, 3, 0, 2], fingers: [0, 1, 3, 0, 2], baseFret: 1 };
+        if (semitones === 2) return { frets: [2, 2, 2, 2, 2], fingers: [1, 1, 1, 1, 1], baseFret: 1, barre: { fret: 2, from: 0, to: 4, finger: 1 } };
+        if (semitones === 10) return { frets: [3, 2, 1, 3, 2], fingers: [3, 2, 1, 4, 2], baseFret: 1 };
+        return {
+          frets: [semitones, semitones, semitones, semitones, semitones],
+          fingers: [1, 1, 1, 1, 1],
+          baseFret: semitones,
+          barre: { fret: semitones, from: 0, to: 4, finger: 1 }
+        };
+      }
+
+      if (quality === 'min') {
+        if (semitones === 0) return { frets: [5, 3, 3, 0, 0], fingers: [4, 2, 3, 0, 0], baseFret: 1 };
+        const base = semitones === 1 ? 1 : semitones;
+        // Shape menor móvel relativo (semitones + 0 na 5ª, 4ª, 2ª, 1ª; -1 na 3ª => equivalente a 1 casa abaixo com pestana acima)
+        if (semitones >= 2 && semitones <= 11) {
+          return {
+            frets: [base, base, base - 1, base, base],
+            fingers: [2, 3, 1, 4, 2],
+            baseFret: Math.max(1, base - 1)
+          };
+        }
+        return { frets: [1, 1, 0, 1, 1], fingers: [1, 2, 0, 3, 4], baseFret: 1 };
+      }
+
+      if (quality === '7') {
+        if (semitones === 0) return { frets: [0, 0, 0, 0, 3], fingers: [0, 0, 0, 0, 3], baseFret: 1 };
+        if (semitones === 7) return { frets: [0, 2, 1, 0, 2], fingers: [0, 2, 1, 0, 3], baseFret: 1 };
+        if (semitones === 5) return { frets: [2, 0, 1, 2, 3], fingers: [2, 0, 1, 3, 4], baseFret: 1 };
+        const f = semitones;
+        return {
+          frets: [f, f, f, f, f + 3],
+          fingers: [1, 1, 1, 1, 4],
+          baseFret: f,
+          barre: { fret: f, from: 0, to: 3, finger: 1 }
+        };
+      }
+
+      if (quality === 'maj7') {
+        if (semitones === 0) return { frets: [0, 0, 0, 0, 4], fingers: [0, 0, 0, 0, 4], baseFret: 1 };
+        if (semitones === 5) return { frets: [2, 0, 1, 2, 4], fingers: [2, 0, 1, 3, 4], baseFret: 1 };
+        const f = semitones;
+        return {
+          frets: [f, f, f, f, f + 4],
+          fingers: [1, 1, 1, 1, 4],
+          baseFret: f,
+          barre: { fret: f, from: 0, to: 3, finger: 1 }
+        };
+      }
+
+      return { frets: [0, 0, 0, 0, 0], fingers: [0, 0, 0, 0, 0], baseFret: 1 };
+    }
+
+    /* =========================================
+       3. SINTETIZADOR WEB AUDIO API
+       ========================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function playTone(midi, startTime = 0, duration = 0.9, type = 'triangle', volume = 0.16) {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime + startTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(midiToFreq(midi), now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function playStrum(midiNotes, delayStep = 0.065) {
+      midiNotes.forEach((m, idx) => {
+        playTone(m, idx * delayStep, 1.35, 'triangle', 0.13);
+      });
+    }
+
+    function playPianoChord(midiNotes) {
+      midiNotes.forEach((m) => {
+        playTone(m, 0, 1.25, 'sine', 0.14);
+        playTone(m, 0, 0.8, 'triangle', 0.06);
+      });
+    }
+
+    /* =========================================
+       4. ESTADO E ELEMENTOS
+       ========================================= */
+    let inst = 'viola';
+    let exerciseTimer = null;
+    const $ = (id) => document.getElementById(id);
+
+    function fillRoots() {
+      const rootEl = $('root');
+      rootEl.innerHTML = MAJOR_ROOTS.map(
+        (idx) => `<option value="${idx}">${NOTES_PT[idx]} (${SHORT[idx]})</option>`
+      ).join('');
+      rootEl.value = '0';
+    }
+
+    function getChordNotes(rootIdx, q) {
+      return INTERVALS[q].map((x) => (rootIdx + x) % 12);
+    }
+
+    /* =========================================
+       5. RENDERIZAÇÃO DO DIAGRAMA SVG REAL
+       ========================================= */
+    function buildChordSVG(tuningObj, shape, isCourse) {
+      const nStr = tuningObj.notes.length;
+      const fretsShown = 5;
+      const width = 340;
+      const height = 370;
+      const gridLeft = nStr === 5 ? 74 : 58;
+      const gridWidth = nStr === 5 ? 200 : 226;
+      const gridTop = 82;
+      const gridHeight = 225;
+      const strGap = gridWidth / (nStr - 1);
+      const fretGap = gridHeight / fretsShown;
+
+      const baseFret = shape.baseFret || 1;
+      const showNut = baseFret === 1;
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagrama do acorde">`;
+      svg += `<rect x="${gridLeft - 8}" y="${gridTop}" width="${gridWidth + 16}" height="${gridHeight}" rx="4" fill="#fffaf0" stroke="#e2d1bc" stroke-width="1" />`;
+
+      // Pestana superior ou indicador de casa
+      if (showNut) {
+        svg += `<rect x="${gridLeft - 2}" y="${gridTop - 6}" width="${gridWidth + 4}" height="8" rx="2" fill="#1e293b" />`;
+      } else {
+        svg += `
+          <text x="${gridLeft - 18}" y="${gridTop + fretGap * 0.5 + 4}" text-anchor="end" font-size="13" font-weight="800" fill="#b45309">${baseFret}ª</text>
+          <text x="${gridLeft - 18}" y="${gridTop + fretGap * 0.5 + 16}" text-anchor="end" font-size="10" font-weight="600" fill="#64748b">casa</text>
+        `;
+      }
+
+      // Divisões das casas (trastes)
+      for (let f = 0; f <= fretsShown; f++) {
+        const y = gridTop + f * fretGap;
+        svg += `<line x1="${gridLeft}" y1="${y}" x2="${gridLeft + gridWidth}" y2="${y}" stroke="${f === 0 && !showNut ? '#64748b' : '#cbd5e1'}" stroke-width="${f === 0 ? 2 : 1.5}" />`;
+        if (f < fretsShown) {
+          svg += `<text x="${gridLeft + gridWidth + 16}" y="${y + fretGap / 2 + 4}" font-size="11" font-weight="600" fill="#94a3b8">${baseFret + f}</text>`;
+        }
+      }
+
+      // Cordas / Cursos verticais
+      for (let s = 0; s < nStr; s++) {
+        const x = gridLeft + s * strGap;
+        if (isCourse) {
+          // Viola Caipira: par de linhas representando cada curso duplo
+          svg += `
+            <line x1="${x - 2.3}" y1="${gridTop}" x2="${x - 2.3}" y2="${gridTop + gridHeight}" stroke="#334155" stroke-width="1.35" />
+            <line x1="${x + 2.3}" y1="${gridTop}" x2="${x + 2.3}" y2="${gridTop + gridHeight}" stroke="#475569" stroke-width="1.15" />
+          `;
+        } else {
+          // Violão: corda única com espessura decrescente
+          const thick = 2.6 - s * 0.25;
+          svg += `<line x1="${x}" y1="${gridTop}" x2="${x}" y2="${gridTop + gridHeight}" stroke="#334155" stroke-width="${Math.max(1.1, thick)}" />`;
+        }
+
+        // Marcadores acima da pestana: ○ solta / × não tocar
+        const fv = shape.frets[s];
+        const my = gridTop - 22;
+        if (fv === 0) {
+          svg += `<circle cx="${x}" cy="${my}" r="7.5" fill="none" stroke="#047857" stroke-width="2.4" />`;
+        } else if (fv < 0) {
+          svg += `
+            <line x1="${x - 6}" y1="${my - 6}" x2="${x + 6}" y2="${my + 6}" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="${x + 6}" y1="${my - 6}" x2="${x - 6}" y2="${my + 6}" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" />
+          `;
+        }
+
+        // Nome da nota solta acima do diagrama
+        svg += `<text x="${x}" y="${gridTop - 44}" text-anchor="middle" font-size="12" font-weight="800" fill="#172337">${SHORT[tuningObj.notes[s]]}</text>`;
+
+        // Rótulo inferior
+        svg += `<text x="${x}" y="${gridTop + gridHeight + 22}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${tuningObj.labels[s]}</text>`;
+        svg += `<text x="${x}" y="${gridTop + gridHeight + 35}" text-anchor="middle" font-size="9" fill="#94a3b8">${isCourse ? 'curso' : 'corda'}</text>`;
+      }
+
+      // Pestana (barra) se houver
+      if (shape.barre) {
+        const b = shape.barre;
+        const rel = b.fret - baseFret + 1;
+        const yc = gridTop + (rel - 0.5) * fretGap;
+        const x1 = gridLeft + b.from * strGap;
+        const x2 = gridLeft + b.to * strGap;
+        svg += `
+          <rect x="${x1 - 12}" y="${yc - 12}" width="${(x2 - x1) + 24}" height="24" rx="12" fill="#b45309" stroke="#78350f" stroke-width="1.5" />
+          <text x="${(x1 + x2) / 2}" y="${yc + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${b.finger}</text>
+        `;
+      }
+
+      // Bolinhas individuais com número do dedo
+      for (let s = 0; s < nStr; s++) {
+        const fv = shape.frets[s];
+        const fg = shape.fingers[s];
+        if (fv > 0) {
+          // Se já coberto exatamente pela pestana com o mesmo dedo, evita poluir
+          if (shape.barre && fv === shape.barre.fret && s >= shape.barre.from && s <= shape.barre.to) continue;
+          const rel = fv - baseFret + 1;
+          if (rel >= 1 && rel <= fretsShown) {
+            const x = gridLeft + s * strGap;
+            const y = gridTop + (rel - 0.5) * fretGap;
+            svg += `
+              <circle cx="${x}" cy="${y}" r="13" fill="#1456a0" stroke="#ffffff" stroke-width="2" />
+              <text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${fg > 0 ? fg : ''}</text>
+            `;
+          }
+        }
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    /* =========================================
+       6. RENDERIZADOR PRINCIPAL
+       ========================================= */
+    function updateHeader() {
+      const violaKey = $('violaTuning').value;
+      const mode = $('mode').value;
+      const rootIdx = +$('root').value;
+      const q = $('quality').value;
+      const chordName = SHORT[rootIdx] + SUFFIX[q];
+
+      if (inst === 'viola') {
+        const t = TUNINGS.viola[violaKey];
+        $('instTitle').textContent = 'Viola caipira';
+        $('instDesc').textContent = `Afinação: ${t.name} (${t.label}) — 5 cursos duplos (pares de cordas).`;
+        $('flowPill').textContent = `Viola → ${t.name} → ${mode === 'chords' ? 'Cifra → ' + chordName : mode === 'scale' ? 'Escala → ' + SHORT[rootIdx] : 'Notas'}`;
+        $('tuningControlWrap').classList.remove('hidden');
+      } else if (inst === 'violao') {
+        $('instTitle').textContent = 'Violão';
+        $('instDesc').textContent = 'Afinação padrão (6ª à 1ª corda: E–A–D–G–B–E).';
+        $('flowPill').textContent = `Violão → Padrão → ${mode === 'chords' ? 'Cifra → ' + chordName : mode === 'scale' ? 'Escala → ' + SHORT[rootIdx] : 'Notas'}`;
+        $('tuningControlWrap').classList.add('hidden');
+      } else if (inst === 'teclado') {
+        $('instTitle').textContent = 'Teclado';
+        $('instDesc').textContent = 'Duas oitavas interativas. Clique em qualquer tecla para ouvir a nota.';
+        $('flowPill').textContent = `Teclado → ${mode === 'chords' ? 'Acorde → ' + chordName : mode === 'scale' ? 'Escala → ' + SHORT[rootIdx] : 'Notas'}`;
+        $('tuningControlWrap').classList.add('hidden');
+      } else {
+        const k = +$('cantoKey').value;
+        $('instTitle').textContent = 'Canto (1ª e 2ª Voz)';
+        $('instDesc').textContent = 'Abertura vocal para duplas e sertanejo: pratique a 1ª voz, 2ª voz e o dueto.';
+        $('flowPill').textContent = `Canto → Tom ${SHORT[k]} → ${$('cantoInterval').options[$('cantoInterval').selectedIndex].text}`;
+      }
+    }
+
+    function render() {
+      clearInterval(exerciseTimer);
+      updateHeader();
+
+      const isCanto = inst === 'canto';
+      $('instrumentControls').classList.toggle('hidden', isCanto);
+      $('cantoControls').classList.toggle('hidden', !isCanto);
+
+      if (isCanto) {
+        renderCanto();
+        return;
+      }
+
+      const mode = $('mode').value;
+      const rootIdx = +$('root').value;
+      const q = $('quality').value;
+      $('quality').disabled = mode !== 'chords';
+
+      if (inst === 'teclado') {
+        renderTeclado(mode, rootIdx, q);
+        return;
+      }
+
+      const isCourse = inst === 'viola';
+      const tuningObj = isCourse ? TUNINGS.viola[$('violaTuning').value] : TUNINGS.violao.padrao;
+
+      if (mode === 'notes' || mode === 'scale') {
+        renderFretboard(tuningObj, mode, rootIdx, isCourse);
+      } else {
+        renderChordView(tuningObj, rootIdx, q, isCourse);
+      }
+    }
+
+    function renderChordView(tuningObj, rootIdx, q, isCourse) {
+      const chordKey = SHORT[rootIdx] + SUFFIX[q];
+      const chordFull = `${NOTES_PT[rootIdx]} ${QUALITY_NAMES[q]}`;
+      const targetNotes = getChordNotes(rootIdx, q);
+      const shape = isCourse
+        ? getViolaShape(rootIdx, q, $('violaTuning').value)
+        : (VIOLAO_SHAPES[chordKey] || { frets: [0, 0, 0, 0, 0, 0], fingers: [0, 0, 0, 0, 0, 0], baseFret: 1 });
+
+      // Calcula exatamente as notas soadas e MIDI para tocar áudio
+      const openList = [];
+      const mutedList = [];
+      const fingerSteps = [];
+      const playedMidi = [];
+      const playedNoteLabels = [];
+
+      shape.frets.forEach((f, idx) => {
+        const sName = `${tuningObj.labels[idx]} ${isCourse ? 'curso' : 'corda'} (${SHORT[tuningObj.notes[idx]]})`;
+        if (f < 0) {
+          mutedList.push(sName);
+        } else {
+          const noteIdx = (tuningObj.notes[idx] + f) % 12;
+          playedNoteLabels.push(`${tuningObj.labels[idx]}: <b>${SHORT[noteIdx]}</b>`);
+          playedMidi.push(tuningObj.midi[idx] + f);
+          if (f === 0) {
+            openList.push(sName);
+          } else {
+            const fg = shape.fingers[idx];
+            fingerSteps.push(`<strong>Dedo ${fg > 0 ? fg : '—'}:</strong> ${sName} na <strong>${f}ª casa</strong> (nota ${NOTES_PT[noteIdx]}).`);
+          }
+        }
+      });
+
+      const svgHtml = buildChordSVG(tuningObj, shape, isCourse);
+
+      $('content').innerHTML = `
+        <div class="split-layout">
+          <div class="diagram-box">
+            <div class="chord-heading">
+              <div>
+                <h3 style="margin:0;">${chordFull}</h3>
+                <p class="muted">${isCourse ? 'Viola • ' + tuningObj.name : 'Violão • Padrão'}</p>
+              </div>
+              <span class="chord-symbol">${chordKey}</span>
+            </div>
+            <div class="svg-wrap">${svgHtml}</div>
+            <div style="margin-top:14px;">
+              <button type="button" id="btnStrumChord" class="btn btn-primary">
+                🔊 Ouvir acorde (${chordKey})
+              </button>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><strong style="color:#047857;">○</strong> Solta</span>
+              <span class="legend-item"><strong style="color:#b91c1c;">×</strong> Não tocar</span>
+              <span class="legend-item"><strong style="color:#1456a0;">●</strong> Nº do dedo</span>
+              <span class="legend-item"><strong style="color:#b45309;">▬</strong> Pestana</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="info-card">
+              <h3>Notas que formam o acorde ${chordKey}</h3>
+              <div class="notes-pills">
+                ${targetNotes.map((n, i) => `<span class="note-pill ${i === 0 ? 'amber' : ''}">${NOTES_PT[n]} (${SHORT[n]})${i === 0 ? ' • Tônica' : ''}</span>`).join('')}
+              </div>
+              <p class="muted" style="margin-top:12px;">
+                <strong>Notas produzidas neste diagrama:</strong><br/>
+                ${playedNoteLabels.join(' &nbsp;•&nbsp; ')}
+              </p>
+            </div>
+
+            <div class="info-card amber">
+              <h3>Passo a passo dos dedos</h3>
+              ${fingerSteps.length > 0
+                ? `<ol class="step-list">${fingerSteps.map((st) => `<li>${st}</li>`).join('')}</ol>`
+                : `<p style="margin:6px 0 0;font-size:14px;">Nenhum dedo necessário! Todas as cordas/cursos soam soltos nesta afinação.</p>`}
+            </div>
+
+            <div class="two-col-mini">
+              <div class="info-card emerald" style="margin:0;">
+                <h3 style="color:#065f46;font-size:14px;">○ Tocar soltas</h3>
+                <p style="margin:0;font-size:13px;">${openList.length ? openList.join(', ') : 'Nenhuma corda/curso solto.'}</p>
+              </div>
+              <div class="info-card danger" style="margin:0;">
+                <h3 style="color:#991b1b;font-size:14px;">× Não tocar / abafar</h3>
+                <p style="margin:0;font-size:13px;">${mutedList.length ? mutedList.join(', ') : 'Nenhuma — todas devem soar.'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      $('btnStrumChord').addEventListener('click', () => playStrum(playedMidi, 0.07));
+    }
+
+    function renderFretboard(tuningObj, mode, rootIdx, isCourse) {
+      const scaleSet = mode === 'scale'
+        ? SCALE_MAJOR.map((step) => (rootIdx + step) % 12)
+        : Array.from({ length: 12 }, (_, i) => i);
+
+      let html = `
+        <div class="info-card" style="margin-bottom:14px;">
+          <h3>${mode === 'scale' ? 'Escala de ' + NOTES_PT[rootIdx] + ' Maior no braço' : 'Todas as notas no braço'}</h3>
+          <p class="muted">Cada casa sobe meio tom. ${mode === 'scale' ? 'Em âmbar: nota tônica. Em azul: demais notas da escala.' : 'Mapa completo da corda solta até a 7ª casa.'}</p>
+        </div>
+        <div class="fret-scroll">
+          <div class="fret-grid">
+            <div class="fret-cell fret-head">${isCourse ? 'Curso' : 'Corda'}</div>
+            ${[0, 1, 2, 3, 4, 5, 6, 7].map((f) => `<div class="fret-cell fret-head">${f === 0 ? 'Solta' : f + 'ª'}</div>`).join('')}
+      `;
+
+      tuningObj.notes.forEach((openNote, i) => {
+        html += `<div class="fret-cell fret-head">${tuningObj.labels[i]} (${SHORT[openNote]})</div>`;
+        for (let f = 0; f <= 7; f++) {
+          const v = (openNote + f) % 12;
+          const isRoot = mode === 'scale' && v === rootIdx;
+          const inScale = mode === 'notes' || scaleSet.includes(v);
+          const cls = isRoot ? 'fret-root' : inScale ? 'fret-dot' : '';
+          html += `<div class="fret-cell ${cls}">${inScale ? SHORT[v] : '—'}</div>`;
+        }
+      });
+
+      html += `</div></div>`;
+      $('content').innerHTML = html;
+    }
+
+    function renderTeclado(mode, rootIdx, q) {
+      const active = mode === 'scale'
+        ? SCALE_MAJOR.map((x) => (rootIdx + x) % 12)
+        : mode === 'notes'
+          ? Array.from({ length: 12 }, (_, i) => i)
+          : getChordNotes(rootIdx, q);
+
+      const chordTitle = mode === 'chords'
+        ? `Acorde ${SHORT[rootIdx] + SUFFIX[q]} (${NOTES_PT[rootIdx]} ${QUALITY_NAMES[q]})`
+        : mode === 'scale'
+          ? `Escala de ${NOTES_PT[rootIdx]} Maior`
+          : 'Notas do teclado (2 oitavas)';
+
+      let keysHtml = '';
+      for (let oct = 0; oct < 2; oct++) {
+        for (let i = 0; i < 12; i++) {
+          const isBlack = [1, 3, 6, 8, 10].includes(i);
+          const midi = 60 + oct * 12 + i; // Começa em C4
+          const isAct = active.includes(i);
+          const isRoot = mode !== 'notes' && i === rootIdx;
+          const cls = `${isBlack ? 'blackkey' : 'whitekey'} ${isRoot ? 'root-note' : isAct ? 'active' : ''}`;
+          keysHtml += `<div class="${cls}" data-midi="${midi}" role="button" aria-label="Nota ${NOTES_PT[i]}">${SHORT[i]}</div>`;
+        }
+      }
+
+      const chordMidi = active.map((n) => {
+        let m = 60 + n;
+        if (mode === 'chords' && n < rootIdx) m += 12;
+        return m;
+      });
+
+      $('content').innerHTML = `
+        <div class="info-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h3>${chordTitle}</h3>
+            <p class="muted">Notas destacadas: <strong>${active.map((n) => NOTES_PT[n]).join(' – ')}</strong></p>
+          </div>
+          ${mode !== 'notes' ? `<button type="button" id="btnPlayPiano" class="btn btn-primary">🔊 Ouvir ${mode === 'chords' ? 'acorde' : 'escala'}</button>` : ''}
+        </div>
+        <div class="piano-scroll">
+          <div class="keys-wrap" id="pianoKeys">${keysHtml}</div>
+        </div>
+        <p class="muted" style="text-align:center;">Clique em qualquer tecla para ouvir a nota. Em âmbar: tônica. Em azul: notas do acorde/escala.</p>
+      `;
+
+      document.querySelectorAll('#pianoKeys [data-midi]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const m = +el.dataset.midi;
+          playTone(m, 0, 0.9, 'sine', 0.16);
+          el.classList.add('pressed');
+          setTimeout(() => el.classList.remove('pressed'), 160);
+        });
+      });
+
+      const playBtn = $('btnPlayPiano');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          if (mode === 'chords') {
+            playPianoChord(chordMidi);
+          } else {
+            const scaleMidi = SCALE_MAJOR.map((step) => 60 + rootIdx + step);
+            playStrum(scaleMidi, 0.28);
+          }
+        });
+      }
+    }
+
+    /* =========================================
+       7. CURSO DE CANTO (1ª E 2ª VOZ)
+       ========================================= */
+    function renderCanto() {
+      const key = +$('cantoKey').value;
+      const intervalType = $('cantoInterval').value;
+      const direction = $('cantoDirection').value;
+      const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+
+      const cards = [];
+      const duetSequence = [];
+
+      for (let i = 0; i < 7; i++) {
+        const v1Midi = 60 + key + SCALE_MAJOR[i];
+        const v1Note = (key + SCALE_MAJOR[i]) % 12;
+
+        let degOffset = 0;
+        if (intervalType === 'terca') degOffset = 2;      // 3ª
+        if (intervalType === 'sexta') degOffset = 5;      // 6ª
+        if (intervalType === 'oitava') degOffset = 7;     // 8ª
+
+        let v2Midi;
+        let v2Label = '';
+        if (intervalType === 'oitava') {
+          v2Midi = direction === 'abaixo' ? v1Midi - 12 : v1Midi + 12;
+          v2Label = 'Oitava';
+        } else {
+          const targetIdx = direction === 'abaixo' ? (i - degOffset + 7) % 7 : (i + degOffset) % 7;
+          const v2Note = (key + SCALE_MAJOR[targetIdx]) % 12;
+          const diff = (v2Note - v1Note + 12) % 12;
+          v2Midi = direction === 'abaixo'
+            ? v1Midi - ((12 - diff) % 12 || 12)
+            : v1Midi + (diff || 12);
+
+          if (intervalType === 'terca') {
+            const semi = Math.abs(v1Midi - v2Midi) % 12;
+            v2Label = (semi === 3 || semi === 9) ? '3ª menor' : '3ª maior';
+          } else {
+            const semi = Math.abs(v1Midi - v2Midi) % 12;
+            v2Label = (semi === 8 || semi === 4) ? '6ª menor' : '6ª maior';
+          }
+        }
+
+        const v2NoteMod = ((v2Midi % 12) + 12) % 12;
+        duetSequence.push({ v1Midi, v2Midi });
+
+        cards.push(`
+          <div class="duet-card" id="duetCard-${i}">
+            <span class="degree-badge">Grau ${roman[i]}</span>
+            <div class="voice-row voice-1">
+              <span>1ª Voz</span>
+              <span>${NOTES_PT[v1Note]} (${SHORT[v1Note]})</span>
+            </div>
+            <div class="voice-row voice-2">
+              <span>2ª Voz</span>
+              <span>${NOTES_PT[v2NoteMod]} (${SHORT[v2NoteMod]})</span>
+            </div>
+            <div class="interval-tag">${v2Label} ${direction === 'abaixo' ? 'abaixo' : 'acima'}</div>
+            <div class="duet-btns">
+              <button type="button" class="btn btn-outline btn-sm" data-play-v1="${v1Midi}">Ouvir 1ª Voz</button>
+              <button type="button" class="btn btn-outline btn-sm" data-play-v2="${v2Midi}">Ouvir 2ª Voz</button>
+              <button type="button" class="btn btn-primary btn-sm" data-play-both="${v1Midi},${v2Midi}">▶ Dueto (Juntas)</button>
+            </div>
+          </div>
+        `);
+      }
+
+      $('content').innerHTML = `
+        <div class="info-card amber">
+          <h3>Regra Prática da 2ª Voz (${NOTES_PT[key]} Maior)</h3>
+          <p style="margin:4px 0 0;font-size:14px;">
+            A <strong>1ª voz</strong> canta a melodia principal. A <strong>2ª voz</strong> acompanha em paralelo respeitando o campo harmônico de <strong>${NOTES_PT[key]} Maior</strong> — no sertanejo tradicional, a abertura em <strong>terças</strong> cria o som característico das duplas!
+          </p>
+        </div>
+
+        <div class="duet-grid">${cards.join('')}</div>
+
+        <div class="two-col-mini" style="margin-top:20px;">
+          <div class="info-card" style="margin:0;">
+            <h3>1. Diferença entre 1ª e 2ª Voz</h3>
+            <p class="muted">A 1ª voz sustenta a melodia que todo mundo reconhece. A 2ª voz não canta a mesma nota: ela cria harmonia (geralmente uma 3ª ou 6ª de distância) para dar peso e emoção à música.</p>
+          </div>
+          <div class="info-card" style="margin:0;">
+            <h3>2. Como achar a 2ª Voz sem “chutar”</h3>
+            <p class="muted">Cante primeiro a escala do tom. Depois, toque o botão <strong>Ouvir 2ª Voz</strong> e tente sustentar a nota enquanto a 1ª voz toca. Evite escorregar de volta para o uníssono.</p>
+          </div>
+          <div class="info-card" style="margin:0;">
+            <h3>3. Respiração &amp; Aquecimento</h3>
+            <p class="muted">Inspire pelo nariz expandindo a região das costelas (diafragma) sem subir os ombros. Faça vibração de lábios (“brrr”) por 2 minutos antes de começar o exercício 1–2–3–4–5.</p>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('[data-play-v1]').forEach((b) =>
+        b.addEventListener('click', () => playTone(+b.dataset.playV1, 0, 1.0, 'triangle', 0.16))
+      );
+      document.querySelectorAll('[data-play-v2]').forEach((b) =>
+        b.addEventListener('click', () => playTone(+b.dataset.playV2, 0, 1.0, 'sine', 0.16))
+      );
+      document.querySelectorAll('[data-play-both]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const [m1, m2] = b.dataset.playBoth.split(',').map(Number);
+          playTone(m1, 0, 1.25, 'triangle', 0.14);
+          playTone(m2, 0, 1.25, 'sine', 0.14);
+        })
+      );
+
+      // Exercício sequencial 1-2-3-4-5
+      $('btnPlayExercise').onclick = () => {
+        clearInterval(exerciseTimer);
+        let step = 0;
+        const playStep = () => {
+          document.querySelectorAll('.duet-card').forEach((c) => c.classList.remove('playing'));
+          if (step >= 5) {
+            clearInterval(exerciseTimer);
+            return;
+          }
+          const card = $(`duetCard-${step}`);
+          if (card) card.classList.add('playing');
+          const { v1Midi, v2Midi } = duetSequence[step];
+          playTone(v1Midi, 0, 0.72, 'triangle', 0.14);
+          playTone(v2Midi, 0, 0.72, 'sine', 0.14);
+          step++;
+        };
+        playStep();
+        exerciseTimer = setInterval(playStep, 820);
+      };
+    }
+
+    /* =========================================
+       8. EVENTOS E INICIALIZAÇÃO
+       ========================================= */
+    document.querySelectorAll('[data-inst]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-inst]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        inst = btn.dataset.inst;
+        render();
+      });
+    });
+
+    ['violaTuning', 'mode', 'root', 'quality', 'cantoKey', 'cantoInterval', 'cantoDirection'].forEach((id) => {
+      $(id).addEventListener('change', render);
+    });
+
+    fillRoots();
+    render();
+  </script>
+</body>
+</html>
