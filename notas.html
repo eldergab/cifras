@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escola de Cordas e Teclas</title>
+<style>
+:root{--blue:#1456a0;--blue2:#eaf3ff;--ink:#172337;--muted:#637187;--line:#dce4ee;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial}
+header{background:linear-gradient(120deg,#103d78,#2478c8);color:white;padding:28px 18px}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}h1{margin:0 0 6px;font-size:clamp(25px,5vw,38px)}header p{margin:0;color:#e5f1ff}
+main{padding:22px 0 50px}.tabs,.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+button,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white;color:var(--ink);cursor:pointer}
+button.active,button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button:hover{border-color:var(--blue)}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #18375b0a}
+h2{margin:0 0 12px;font-size:22px}h3{margin:8px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.card strong{font-size:20px;color:var(--blue)}
+.notegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:7px}.note{padding:10px 4px;text-align:center;border-radius:9px;background:var(--blue2);font-weight:700}
+.keys{display:flex;position:relative;height:180px;max-width:760px;overflow-x:auto;padding-bottom:5px}
+.whitekey{height:160px;min-width:48px;border:1px solid #8994a4;background:white;display:flex;align-items:end;justify-content:center;padding-bottom:9px;position:relative}
+.blackkey{height:100px;width:30px;background:#172337;border:1px solid #000;position:relative;margin-left:-15px;margin-right:-15px;z-index:2;border-radius:0 0 5px 5px;color:white;display:flex;align-items:end;justify-content:center;padding-bottom:7px;font-size:11px}
+.fret{display:grid;grid-template-columns:85px repeat(6,minmax(35px,1fr));gap:0;max-width:760px;overflow:auto}
+.fret div{border:1px solid #d6dee9;padding:8px 3px;text-align:center;min-width:35px}.fret .head{background:#edf3fa;font-weight:700}.fret .dot{background:#e6f2ff;color:#124d8f;font-weight:700}
+.diagram{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:8px}.string{display:flex;flex-direction:column;align-items:center;gap:4px}.string span{width:30px;height:30px;border:1px solid #9aa8b9;border-radius:50%;display:grid;place-items:center;font-size:12px}.string b{font-size:12px}
+label{font-weight:600;display:block;margin-bottom:5px}select{min-width:180px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:25px}
+.hidden{display:none}.pill{display:inline-block;background:#eef3f8;padding:4px 9px;border-radius:99px;font-size:12px;color:#43536a}
+@media(max-width:600px){.panel{padding:15px}.fret{grid-template-columns:65px repeat(6,38px)}.whitekey{min-width:42px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>🎵 Escola de Cordas e Teclas</h1><p>Aprenda notas, cifras e formação dos acordes na viola caipira, no violão e no teclado.</p></div></header>
+<main class="wrap">
+<div class="tabs" id="instrumentTabs">
+<button class="active" data-inst="viola">Viola caipira</button><button data-inst="violao">Violão</button><button data-inst="teclado">Teclado</button>
+</div>
+<section class="panel">
+<h2 id="instTitle">Viola caipira</h2><p class="muted" id="instDesc">Afinação configurada: Cebolão em Mi (da corda mais grave para a mais aguda: B–E–G♯–B–E). A viola tem cinco pares de cordas.</p>
+<div class="controls"><div><label for="mode">O que deseja estudar?</label><select id="mode"><option value="chords">Cifras e acordes</option><option value="notes">Notas musicais</option><option value="scale">Escala de Dó maior</option></select></div>
+<div><label for="root">Nota / acorde</label><select id="root"></select></div>
+<div><label for="quality">Tipo de acorde</label><select id="quality"><option value="maj">Maior</option><option value="min">Menor</option><option value="7">Sétima (7)</option><option value="maj7">Maior com sétima (maj7)</option></select></div>
+</div>
+<div id="content"></div>
+</section>
+<section class="panel"><h2>Como ler as cifras</h2><div class="grid">
+<div class="card"><strong>C</strong><p>Dó maior. A letra sozinha indica acorde maior.</p></div>
+<div class="card"><strong>Dm</strong><p>Ré menor. A letra + “m” indica acorde menor.</p></div>
+<div class="card"><strong>G7</strong><p>Sol com sétima. Muito usado para preparar a volta ao Dó.</p></div>
+<div class="card"><strong>Cmaj7</strong><p>Dó maior com sétima maior, com sonoridade suave.</p></div>
+</div></section>
+</main><footer>Material didático interativo. Na viola caipira, as posições podem variar conforme a afinação escolhida.</footer>
+<script>
+const NOTES=['Dó','Dó♯/Ré♭','Ré','Ré♯/Mi♭','Mi','Fá','Fá♯/Sol♭','Sol','Sol♯/Lá♭','Lá','Lá♯/Si♭','Si'];
+const SHORT=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const INTERVALS={maj:[0,4,7],min:[0,3,7],'7':[0,4,7,10],maj7:[0,4,7,11]};
+const SUFFIX={maj:'',min:'m','7':'7',maj7:'maj7'};
+const tuning={viola:[11,4,8,11,4],violao:[4,11,2,7,11,4]};
+let inst='viola';
+const $=id=>document.getElementById(id);
+function fillRoots(){ $('root').innerHTML=NOTES.map((n,i)=>`<option value="${i}">${n} (${SHORT[i]})</option>`).join(''); }
+function chordNotes(root,q){return INTERVALS[q].map(x=>(root+x)%12)}
+function render(){
+ const mode=$('mode').value, root=+$('root').value, q=$('quality').value;
+ const title=NOTES[root], chord=SHORT[root]+SUFFIX[q], notes=chordNotes(root,q);
+ $('quality').disabled=mode!=='chords';$('root').disabled=mode==='scale';
+ if(inst==='teclado'){renderKeys(mode,root,notes);return}
+ if(mode==='notes'||mode==='scale'){renderFretNotes(mode,root);return}
+ renderChord(chord,notes);
+}
+function renderFretNotes(mode,root){
+ const tun=tuning[inst], count=mode==='scale'?[0,2,4,5,7,9,11]:Array.from({length:12},(_,i)=>i);
+ let s=`<h3>${mode==='scale'?'Escala de Dó maior':'Notas musicais no braço'}</h3><p class="muted">Cada casa aumenta a nota em um semitom. As notas destacadas são ${mode==='scale'?'da escala de Dó maior':'as notas naturais e sustenidos'}.</p><div class="fret"><div class="head">Corda</div>${[0,1,2,3,4,5].map(x=>`<div class="head">${x===0?'Solta':x+'ª casa'}</div>`).join('')}`;
+ tun.forEach((n,i)=>{s+=`<div class="head">${inst==='viola'?'Curso ':'Corda '}${tun.length-i}</div>`;for(let f=0;f<=5;f++){let v=(n+f)%12,ok=count.includes(v);s+=`<div class="${ok?'dot':''}">${NOTES[v].split('/')[0]}</div>`}});
+ $('content').innerHTML=s+'</div>';
+}
+function renderChord(chord,notes){
+ let s=`<h3>Acorde ${chord}</h3><p>Notas que formam esse acorde: <b>${notes.map(n=>NOTES[n]).join(' – ')}</b>.</p>`;
+ if(inst==='violao'){
+  const shapes={
+   'C':[ -1,3,2,0,1,0], 'Cm':[-1,3,5,5,4,3], 'C7':[-1,3,2,3,1,0],
+   'D':[-1,-1,0,2,3,2], 'Dm':[-1,-1,0,2,3,1], 'D7':[-1,-1,0,2,1,2],
+   'E':[0,2,2,1,0,0], 'Em':[0,2,2,0,0,0], 'E7':[0,2,0,1,0,0],
+   'G':[3,2,0,0,0,3], 'Gm':[3,5,5,3,3,3], 'G7':[3,2,0,0,0,1],
+   'A':[0,0,2,2,2,0], 'Am':[0,0,2,2,1,0], 'A7':[0,0,2,0,2,0],
+   'F':[-1,0,3,2,1,1], 'Fm':[-1,0,3,1,1,1], 'F7':[-1,0,3,2,1,0]
+  };
+  let shape=shapes[chord]; if(shape){s+=`<p><b>Diagrama simplificado</b> <span class="pill">cordas da 6ª (grave) à 1ª (aguda)</span></p><div class="diagram">${shape.map((f,i)=>`<div class="string"><span>${f<0?'×':f===0?'○':f}</span><b>${6-i}ª</b></div>`).join('')}</div><p class="muted">○ corda solta · × não tocar · número = casa onde pressionar.</p>`}
+  else s+=`<p>As notas do acorde estão acima. Para visualizar um desenho específico deste acorde, use a posição equivalente em pestana ou consulte um dicionário de posições.</p>`;
+ }else{
+  const tun=tuning.viola;
+  s+=`<p><b>Viola caipira — cebolão em Mi</b></p><p class="muted">Mapa das notas do acorde nas primeiras cinco casas. Cada coluna é um curso (par de cordas).</p><div class="fret"><div class="head">Curso</div>${[0,1,2,3,4,5].map(f=>`<div class="head">${f===0?'Solta':f+'ª casa'}</div>`).join('')}`;
+  tun.forEach((n,i)=>{s+=`<div class="head">${5-i}º curso</div>`;for(let f=0;f<=5;f++){let v=(n+f)%12;s+=`<div class="${notes.includes(v)?'dot':''}">${NOTES[v].split('/')[0]}</div>`}});s+='</div><p class="muted">As casas destacadas contêm notas do acorde; combine-as para montar uma posição confortável. A posição exata depende da afinação e da inversão desejada.</p>';
+ }
+ s+=`<div class="card"><b>Como praticar</b><ol><li>Toque cada nota do acorde separadamente.</li><li>Confira se todas pertencem ao acorde.</li><li>Toque as notas juntas, devagar, e repita a troca para outro acorde.</li></ol></div>`;
+ $('content').innerHTML=s;
+}
+function renderKeys(mode,root,notes){
+ const active=mode==='scale'?[0,2,4,5,7,9,11]:mode==='notes'?Array.from({length:12},(_,i)=>i):notes;
+ let s=`<h3>${mode==='chords'?'Acorde '+SHORT[root]+SUFFIX[$('quality').value]:mode==='scale'?'Escala de Dó maior':'Notas do teclado'}</h3><p>Notas destacadas: <b>${active.map(n=>NOTES[n]).join(' – ')}</b></p><div class="keys">`;
+ // duas oitavas
+ for(let oct=0;oct<2;oct++)for(let i=0;i<12;i++){let isBlack=[1,3,6,8,10].includes(i),n=i,hi=active.includes(n);if(!isBlack)s+=`<div class="whitekey" style="${hi?'background:#dceeff':''}">${SHORT[i]}${hi?' ●':''}</div>`;else s+=`<div class="blackkey" style="${hi?'background:#2875bd':''}">${SHORT[i]}</div>`}
+ $('content').innerHTML=s+'</div><p class="muted">O desenho mostra duas oitavas. Teclas brancas: Dó, Ré, Mi, Fá, Sol, Lá, Si. Teclas pretas: sustenidos/bemóis.</p>';
+}
+document.querySelectorAll('[data-inst]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-inst]').forEach(x=>x.classList.remove('active'));b.classList.add('active');inst=b.dataset.inst;
+ $('instTitle').textContent=inst==='viola'?'Viola caipira':inst==='violao'?'Violão':'Teclado';
+ $('instDesc').textContent=inst==='viola'?'Afinação configurada: Cebolão em Mi (da corda mais grave para a mais aguda: B–E–G♯–B–E). A viola tem cinco pares de cordas.':inst==='violao'?'Afinação padrão: E–A–D–G–B–E, da corda mais grave para a mais aguda.':'Teclas brancas e pretas; as notas se repetem a cada oitava.';
+ render()}));
+['mode','root','quality'].forEach(id=>$(id).addEventListener('change',render));
+fillRoots();$('root').value='0';render();
+</script></body></html>
