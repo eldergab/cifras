@@ -1,0 +1,716 @@
+<!-- ... existing code ... -->
+    .pill {
+      display: inline-block;
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    /* =========================================
+       AFINADOR (GAUGE, MICROFONE E REFERÊNCIA)
+       ========================================= */
+    .tuner-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .tuner-meter-card {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 26px 20px 24px;
+      text-align: center;
+      border: 2px solid #334155;
+      box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .tuner-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .tuner-status-pill.in-tune {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: #10b981;
+    }
+
+    .tuner-status-pill.flat {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border-color: #f59e0b;
+    }
+
+    .tuner-status-pill.sharp {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: #ef4444;
+    }
+
+    .tuner-note-display {
+      font-size: clamp(54px, 11vw, 76px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin: 6px 0 4px;
+      transition: color 0.15s ease;
+    }
+
+    .tuner-note-display.in-tune {
+      color: #34d399;
+      text-shadow: 0 0 24px rgba(52, 211, 153, 0.45);
+    }
+
+    .tuner-sub-display {
+      font-size: 15px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .tuner-sub-display b {
+      color: #e2e8f0;
+    }
+
+    .gauge-container {
+      max-width: 440px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+
+    .gauge-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+
+    .gauge-track {
+      position: relative;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b45309 0%, #f59e0b 28%, #10b981 44%, #10b981 56%, #ef4444 72%, #b91c1c 100%);
+      overflow: visible;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .gauge-center-line {
+      position: absolute;
+      left: 50%;
+      top: -4px;
+      bottom: -4px;
+      width: 3px;
+      background: #ffffff;
+      transform: translateX(-50%);
+      border-radius: 2px;
+      opacity: 0.9;
+    }
+
+    .gauge-needle {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      left: 50%;
+      width: 8px;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+      transition: left 0.08s ease-out;
+    }
+
+    .tuner-target-hint {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 0 0 16px;
+    }
+
+    .tuner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tuner-strings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tuner-str-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+      font: inherit;
+    }
+
+    .tuner-str-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .tuner-str-btn.active-ref {
+      border-color: var(--amber);
+      background: #fffbeb;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.18);
+    }
+
+    .tuner-str-btn.detected {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.18);
+    }
+
+    .tuner-str-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tuner-str-note {
+      display: block;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 2px 0;
+    }
+
+    .tuner-str-freq {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .tuner-error {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+<!-- ... existing code ... -->
+    <!-- Abas principais -->
+    <nav class="tabs" id="instrumentTabs" aria-label="Escolha o instrumento ou curso">
+      <button class="tab-btn active" data-inst="viola" type="button">🎸 Viola caipira</button>
+      <button class="tab-btn" data-inst="violao" type="button">🎶 Violão</button>
+      <button class="tab-btn" data-inst="teclado" type="button">🎹 Teclado</button>
+      <button class="tab-btn" data-inst="canto" type="button">🎤 Canto (1ª e 2ª Voz)</button>
+      <button class="tab-btn" data-inst="afinador" type="button">🎯 Afinador</button>
+    </nav>
+<!-- ... existing code ... -->
+        <div style="display:flex; align-items:flex-end;">
+          <button type="button" id="btnPlayExercise" class="btn btn-amber" style="width:100%;">
+            ▶ Exercício 1–2–3–4–5
+          </button>
+        </div>
+      </div>
+
+      <!-- Controles para Afinador -->
+      <div id="tunerControls" class="controls-bar hidden">
+        <div>
+          <label for="tunerPreset">Instrumento / Afinação</label>
+          <select id="tunerPreset">
+            <option value="violao">Violão — Afinação Padrão (E2–A2–D3–G3–B3–E4)</option>
+            <option value="viola_mi">Viola Caipira — Cebolão em Mi (B2–E3–G♯3–B3–E4)</option>
+            <option value="viola_re">Viola Caipira — Cebolão em Ré (A2–D3–F♯3–A3–D4)</option>
+            <option value="cromatico">Modo Cromático (qualquer nota)</option>
+          </select>
+        </div>
+        <div>
+          <label for="tunerRefTone">Som de referência</label>
+          <select id="tunerRefTone">
+            <option value="pluck">Corda dedilhada (2s)</option>
+            <option value="sustained">Som contínuo (ligar / desligar)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Área de renderização dinâmica -->
+      <div id="content"></div>
+<!-- ... existing code ... -->
+    /* =========================================
+       4. ESTADO E ELEMENTOS
+       ========================================= */
+    let inst = 'viola';
+    let exerciseTimer = null;
+    const $ = (id) => document.getElementById(id);
+
+    // Estado do Afinador
+    const TUNER_PRESETS = {
+      violao: {
+        name: 'Violão — Afinação Padrão',
+        isCourse: false,
+        strings: [
+          { label: '6ª corda', note: 'E2', namePt: 'Mi', freq: 82.41, midi: 40 },
+          { label: '5ª corda', note: 'A2', namePt: 'Lá', freq: 110.00, midi: 45 },
+          { label: '4ª corda', note: 'D3', namePt: 'Ré', freq: 146.83, midi: 50 },
+          { label: '3ª corda', note: 'G3', namePt: 'Sol', freq: 196.00, midi: 55 },
+          { label: '2ª corda', note: 'B3', namePt: 'Si', freq: 246.94, midi: 59 },
+          { label: '1ª corda', note: 'E4', namePt: 'Mi', freq: 329.63, midi: 64 }
+        ]
+      },
+      viola_mi: {
+        name: 'Viola Caipira — Cebolão em Mi',
+        isCourse: true,
+        strings: [
+          { label: '5º curso', note: 'B2', namePt: 'Si', freq: 123.47, midi: 47 },
+          { label: '4º curso', note: 'E3', namePt: 'Mi', freq: 164.81, midi: 52 },
+          { label: '3º curso', note: 'G♯3', namePt: 'Sol♯', freq: 207.65, midi: 56 },
+          { label: '2º curso', note: 'B3', namePt: 'Si', freq: 246.94, midi: 59 },
+          { label: '1º curso', note: 'E4', namePt: 'Mi', freq: 329.63, midi: 64 }
+        ]
+      },
+      viola_re: {
+        name: 'Viola Caipira — Cebolão em Ré',
+        isCourse: true,
+        strings: [
+          { label: '5º curso', note: 'A2', namePt: 'Lá', freq: 110.00, midi: 45 },
+          { label: '4º curso', note: 'D3', namePt: 'Ré', freq: 146.83, midi: 50 },
+          { label: '3º curso', note: 'F♯3', namePt: 'Fá♯', freq: 185.00, midi: 54 },
+          { label: '2º curso', note: 'A3', namePt: 'Lá', freq: 220.00, midi: 57 },
+          { label: '1º curso', note: 'D4', namePt: 'Ré', freq: 293.66, midi: 62 }
+        ]
+      },
+      cromatico: {
+        name: 'Modo Cromático',
+        isCourse: false,
+        strings: []
+      }
+    };
+
+    let tunerActive = false;
+    let tunerStream = null;
+    let tunerAnalyser = null;
+    let tunerRafId = null;
+    let tunerAudioCtx = null;
+    let sustainedOsc = null;
+    let sustainedGain = null;
+    let activeRefIdx = null;
+<!-- ... existing code ... -->
+      } else if (inst === 'teclado') {
+        $('instTitle').textContent = 'Teclado';
+        $('instDesc').textContent = 'Duas oitavas interativas. Clique em qualquer tecla para ouvir a nota.';
+        $('flowPill').textContent = `Teclado → ${mode === 'chords' ? 'Acorde → ' + chordName : mode === 'scale' ? 'Escala → ' + SHORT[rootIdx] : 'Notas'}`;
+        $('tuningControlWrap').classList.add('hidden');
+      } else if (inst === 'afinador') {
+        const preset = TUNER_PRESETS[$('tunerPreset').value];
+        $('instTitle').textContent = 'Afinador Digital';
+        $('instDesc').textContent = 'Use o microfone em tempo real ou clique nas cordas/cursos para afinar de ouvido.';
+        $('flowPill').textContent = `Afinador → ${preset.name}`;
+      } else {
+        const k = +$('cantoKey').value;
+        $('instTitle').textContent = 'Canto (1ª e 2ª Voz)';
+        $('instDesc').textContent = 'Abertura vocal para duplas e sertanejo: pratique a 1ª voz, 2ª voz e o dueto.';
+        $('flowPill').textContent = `Canto → Tom ${SHORT[k]} → ${$('cantoInterval').options[$('cantoInterval').selectedIndex].text}`;
+      }
+    }
+
+    function render() {
+      clearInterval(exerciseTimer);
+      if (inst !== 'afinador') {
+        stopTunerMic();
+        stopSustainedRef();
+      }
+      updateHeader();
+
+      const isCanto = inst === 'canto';
+      const isAfinador = inst === 'afinador';
+      $('instrumentControls').classList.toggle('hidden', isCanto || isAfinador);
+      $('cantoControls').classList.toggle('hidden', !isCanto);
+      $('tunerControls').classList.toggle('hidden', !isAfinador);
+
+      if (isCanto) {
+        renderCanto();
+        return;
+      }
+
+      if (isAfinador) {
+        renderAfinador();
+        return;
+      }
+
+      const mode = $('mode').value;
+<!-- ... existing code ... -->
+    /* =========================================
+       7.5 AFINADOR (MICROFONE + AUTOCORRELAÇÃO)
+       ========================================= */
+    function stopSustainedRef() {
+      if (sustainedOsc) {
+        try {
+          sustainedOsc.stop();
+          sustainedOsc.disconnect();
+        } catch (e) {}
+        sustainedOsc = null;
+      }
+      if (sustainedGain) {
+        try { sustainedGain.disconnect(); } catch (e) {}
+        sustainedGain = null;
+      }
+      activeRefIdx = null;
+      document.querySelectorAll('.tuner-str-btn').forEach((b) => b.classList.remove('active-ref'));
+    }
+
+    function stopTunerMic() {
+      tunerActive = false;
+      if (tunerRafId) {
+        cancelAnimationFrame(tunerRafId);
+        tunerRafId = null;
+      }
+      if (tunerStream) {
+        tunerStream.getTracks().forEach((t) => t.stop());
+        tunerStream = null;
+      }
+      const btn = $('btnToggleMic');
+      if (btn) {
+        btn.textContent = '🎤 Ativar Microfone';
+        btn.classList.remove('btn-amber');
+        btn.classList.add('btn-primary');
+      }
+    }
+
+    function autoCorrelate(buffer, sampleRate) {
+      let size = buffer.length;
+      let rms = 0;
+      for (let i = 0; i < size; i++) {
+        rms += buffer[i] * buffer[i];
+      }
+      rms = Math.sqrt(rms / size);
+      if (rms < 0.012) return -1; // Silêncio / ruído muito baixo
+
+      // Recorta bordas com baixa amplitude para estabilizar a leitura
+      let r1 = 0;
+      let r2 = size - 1;
+      const thres = 0.2;
+      for (let i = 0; i < size / 2; i++) {
+        if (Math.abs(buffer[i]) < thres) { r1 = i; break; }
+      }
+      for (let i = 1; i < size / 2; i++) {
+        if (Math.abs(buffer[size - i]) < thres) { r2 = size - i; break; }
+      }
+      const sliced = buffer.slice(r1, r2);
+      size = sliced.length;
+      if (size < 32) return -1;
+
+      const c = new Array(size).fill(0);
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size - i; j++) {
+          c[i] += sliced[j] * sliced[j + i];
+        }
+      }
+
+      let d = 0;
+      while (d < size - 1 && c[d] > c[d + 1]) d++;
+
+      let maxVal = -1;
+      let maxPos = -1;
+      for (let i = d; i < size; i++) {
+        if (c[i] > maxVal) {
+          maxVal = c[i];
+          maxPos = i;
+        }
+      }
+      if (maxPos <= 0) return -1;
+
+      let T0 = maxPos;
+      if (T0 > 0 && T0 < size - 1) {
+        const x1 = c[T0 - 1];
+        const x2 = c[T0];
+        const x3 = c[T0 + 1];
+        const a = (x1 + x3 - 2 * x2) / 2;
+        const b = (x3 - x1) / 2;
+        if (a) T0 = T0 - b / (2 * a);
+      }
+
+      const freq = sampleRate / T0;
+      if (freq < 60 || freq > 1100) return -1;
+      return freq;
+    }
+
+    function updateTunerUI(freq) {
+      const noteEl = $('tunerNote');
+      const subEl = $('tunerSub');
+      const statusEl = $('tunerStatus');
+      const needleEl = $('tunerNeedle');
+      const hintEl = $('tunerTargetHint');
+      if (!noteEl) return;
+
+      document.querySelectorAll('.tuner-str-btn').forEach((b) => b.classList.remove('detected'));
+
+      if (freq <= 0) {
+        statusEl.textContent = tunerActive ? 'Ouvindo... toque uma corda ou cante' : 'Microfone desligado';
+        statusEl.className = 'tuner-status-pill';
+        noteEl.className = 'tuner-note-display';
+        return;
+      }
+
+      const presetKey = $('tunerPreset').value;
+      const preset = TUNER_PRESETS[presetKey];
+
+      let targetNoteLabel = '';
+      let targetFreq = 0;
+      let cents = 0;
+      let matchedIdx = -1;
+
+      if (presetKey === 'cromatico') {
+        const noteNum = 12 * (Math.log(freq / 440) / Math.log(2));
+        const midi = Math.round(noteNum) + 69;
+        targetFreq = 440 * Math.pow(2, (midi - 69) / 12);
+        const octave = Math.floor(midi / 12) - 1;
+        const name = SHORT[((midi % 12) + 12) % 12];
+        targetNoteLabel = `${name}${octave}`;
+        cents = Math.floor(1200 * Math.log2(freq / targetFreq));
+        hintEl.textContent = `Nota cromática mais próxima: ${NOTES_PT[((midi % 12) + 12) % 12]} (${targetFreq.toFixed(1)} Hz)`;
+      } else {
+        // Encontra a corda/curso mais próxima na afinação selecionada
+        let minDiff = Infinity;
+        preset.strings.forEach((s, i) => {
+          const diff = Math.abs(1200 * Math.log2(freq / s.freq));
+          if (diff < minDiff) {
+            minDiff = diff;
+            matchedIdx = i;
+          }
+        });
+        const str = preset.strings[matchedIdx];
+        targetNoteLabel = str.note;
+        targetFreq = str.freq;
+        cents = Math.floor(1200 * Math.log2(freq / targetFreq));
+        hintEl.textContent = `Alvo: ${str.label} — ${str.namePt} (${str.note}) • ${str.freq.toFixed(2)} Hz`;
+        const matchBtn = $(`tunerStrBtn-${matchedIdx}`);
+        if (matchBtn) matchBtn.classList.add('detected');
+      }
+
+      const clamped = Math.max(-50, Math.min(50, cents));
+      const pct = 50 + clamped; // 0% (-50c) até 100% (+50c)
+      needleEl.style.left = `${pct}%`;
+
+      noteEl.textContent = targetNoteLabel;
+      const sign = cents > 0 ? '+' : '';
+      subEl.innerHTML = `Frequência: <b>${freq.toFixed(1)} Hz</b> &nbsp;•&nbsp; Desvio: <b>${sign}${cents} cents</b>`;
+
+      if (Math.abs(cents) <= 5) {
+        statusEl.textContent = '✓ Afinada!';
+        statusEl.className = 'tuner-status-pill in-tune';
+        noteEl.className = 'tuner-note-display in-tune';
+      } else if (cents < -5) {
+        statusEl.textContent = '♭ Grave (aperte a tarraxa)';
+        statusEl.className = 'tuner-status-pill flat';
+        noteEl.className = 'tuner-note-display';
+      } else {
+        statusEl.textContent = '♯ Aguda (solte a tarraxa)';
+        statusEl.className = 'tuner-status-pill sharp';
+        noteEl.className = 'tuner-note-display';
+      }
+    }
+
+    async function toggleTunerMic() {
+      const errEl = $('tunerError');
+      if (errEl) errEl.classList.add('hidden');
+
+      if (tunerActive) {
+        stopTunerMic();
+        updateTunerUI(-1);
+        return;
+      }
+
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Seu navegador não suporta captura de áudio pelo microfone.');
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        tunerStream = stream;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        tunerAudioCtx = tunerAudioCtx || new Ctx();
+        if (tunerAudioCtx.state === 'suspended') await tunerAudioCtx.resume();
+
+        const source = tunerAudioCtx.createMediaStreamSource(stream);
+        tunerAnalyser = tunerAudioCtx.createAnalyser();
+        tunerAnalyser.fftSize = 2048;
+        source.connect(tunerAnalyser);
+
+        tunerActive = true;
+        const btn = $('btnToggleMic');
+        if (btn) {
+          btn.textContent = '⏹ Parar Microfone';
+          btn.classList.remove('btn-primary');
+          btn.classList.add('btn-amber');
+        }
+        updateTunerUI(-1);
+
+        const buffer = new Float32Array(tunerAnalyser.fftSize);
+        const loop = () => {
+          if (!tunerActive) return;
+          tunerAnalyser.getFloatTimeDomainData(buffer);
+          const freq = autoCorrelate(buffer, tunerAudioCtx.sampleRate);
+          if (freq > 0) updateTunerUI(freq);
+          tunerRafId = requestAnimationFrame(loop);
+        };
+        loop();
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = `Não foi possível acessar o microfone: ${err.message || 'verifique as permissões do navegador'}. Você ainda pode usar os botões de referência sonora abaixo.`;
+          errEl.classList.remove('hidden');
+        }
+        stopTunerMic();
+      }
+    }
+
+    function playReferenceString(idx, strObj) {
+      const mode = $('tunerRefTone').value;
+      const btn = $(`tunerStrBtn-${idx}`);
+
+      if (mode === 'sustained') {
+        if (activeRefIdx === idx) {
+          stopSustainedRef();
+          return;
+        }
+        stopSustainedRef();
+        const ctx = getAudioCtx();
+        sustainedOsc = ctx.createOscillator();
+        sustainedGain = ctx.createGain();
+        sustainedOsc.type = 'triangle';
+        sustainedOsc.frequency.setValueAtTime(strObj.freq, ctx.currentTime);
+        sustainedGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        sustainedGain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.04);
+        sustainedOsc.connect(sustainedGain);
+        sustainedGain.connect(ctx.destination);
+        sustainedOsc.start();
+        activeRefIdx = idx;
+        if (btn) btn.classList.add('active-ref');
+      } else {
+        stopSustainedRef();
+        playTone(strObj.midi, 0, 2.0, 'triangle', 0.22);
+        if (btn) {
+          btn.classList.add('active-ref');
+          setTimeout(() => btn.classList.remove('active-ref'), 900);
+        }
+      }
+    }
+
+    function renderAfinador() {
+      const presetKey = $('tunerPreset').value;
+      const preset = TUNER_PRESETS[presetKey];
+
+      const stringsHtml = preset.strings.length
+        ? preset.strings.map((s, idx) => `
+            <button type="button" class="tuner-str-btn" id="tunerStrBtn-${idx}" data-ref-idx="${idx}">
+              <span class="tuner-str-label">${s.label}</span>
+              <span class="tuner-str-note">${s.note}</span>
+              <span class="tuner-str-freq">${s.freq.toFixed(1)} Hz</span>
+            </button>
+          `).join('')
+        : `<div class="info-card" style="grid-column:1/-1;margin:0;text-align:center;">
+             <p class="muted">No <strong>Modo Cromático</strong>, o afinador reconhece qualquer nota musical automaticamente pelo microfone.</p>
+           </div>`;
+
+      $('content').innerHTML = `
+        <div class="tuner-wrap">
+          <div class="tuner-meter-card">
+            <div class="tuner-status-pill" id="tunerStatus">Microfone desligado</div>
+            <div class="tuner-note-display" id="tunerNote">—</div>
+            <div class="tuner-sub-display" id="tunerSub">Frequência: <b>— Hz</b> &nbsp;•&nbsp; Desvio: <b>0 cents</b></div>
+
+            <div class="gauge-container">
+              <div class="gauge-scale">
+                <span>♭ Grave (-50)</span>
+                <span style="color:#6ee7b7;">Afinada (0)</span>
+                <span>♯ Aguda (+50)</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-center-line"></div>
+                <div class="gauge-needle" id="tunerNeedle"></div>
+              </div>
+            </div>
+
+            <p class="tuner-target-hint" id="tunerTargetHint">Ative o microfone e toque uma corda ou curso perto do aparelho.</p>
+
+            <div class="tuner-actions">
+              <button type="button" id="btnToggleMic" class="btn ${tunerActive ? 'btn-amber' : 'btn-primary'}">
+                ${tunerActive ? '⏹ Parar Microfone' : '🎤 Ativar Microfone'}
+              </button>
+              <button type="button" id="btnStopRef" class="btn btn-outline">
+                🔇 Parar som de referência
+              </button>
+            </div>
+            <div class="tuner-error hidden" id="tunerError"></div>
+          </div>
+
+          <div class="info-card" style="margin:0;">
+            <h3>Afinação de Ouvido — Referência Sonora (${preset.name})</h3>
+            <p class="muted">Clique em qualquer corda ou curso para ouvir a nota exata. No modo contínuo, clique novamente para desligar.</p>
+            <div class="tuner-strings-grid">${stringsHtml}</div>
+          </div>
+        </div>
+      `;
+
+      $('btnToggleMic').addEventListener('click', toggleTunerMic);
+      $('btnStopRef').addEventListener('click', stopSustainedRef);
+
+      document.querySelectorAll('[data-ref-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = +btn.dataset.refIdx;
+          playReferenceString(idx, preset.strings[idx]);
+        });
+      });
+    }
+
+    /* =========================================
+       8. EVENTOS E INICIALIZAÇÃO
+       ========================================= */
+    document.querySelectorAll('[data-inst]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-inst]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        inst = btn.dataset.inst;
+        render();
+      });
+    });
+
+    ['violaTuning', 'mode', 'root', 'quality', 'cantoKey', 'cantoInterval', 'cantoDirection', 'tunerPreset', 'tunerRefTone'].forEach((id) => {
+      $(id).addEventListener('change', () => {
+        if (id === 'tunerPreset' || id === 'tunerRefTone') {
+          stopSustainedRef();
+        }
+        render();
+      });
+    });
+
+    fillRoots();
+    render();
+  </script>
+</body>
+</html>
