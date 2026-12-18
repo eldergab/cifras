@@ -966,6 +966,23 @@
         <div>
           <label for="cantoInterval">Abertura da 2ª voz</label>
           <select id="cantoInterval">
+            <option value="3">Terças (3ª — mais comum no sertanejo)</option>
+            <option value="6">Sextas (6ª — abertura aberta)</option>
+            <option value="8">Oitavas (8ª — reforço vocal)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cantoDirection">Direção da 2ª voz</label>
+          <select id="cantoDirection">
+            <option value="above">Acima da 1ª voz</option>
+            <option value="below">Abaixo da 1ª voz</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button type="button" id="btnPlayExercise" class="btn btn-amber" style="width:100%;">▶ Exercício 1–2–3–4–5</button>
+        </div>
+      </div>
+
       <!-- Controles para Afinador -->
       <div id="tunerControls" class="controls-bar hidden">
         <div>
@@ -2067,70 +2084,9 @@
       document.querySelectorAll('[data-ref-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = +btn.dataset.refIdx;
-          playReferenceString(idx, preset.strings[idx]);
+          if (preset.strings[idx]) playReferenceString(idx, preset.strings[idx]);
         });
       });
-    }
-
-    function updateHeader() {
-      const rootIdx = +$('root').value;
-      const quality = $('quality').value;
-      const chordName = SHORT[rootIdx] + SUFFIX[quality];
-
-      if (inst === 'viola') {
-        const t = VIOLA_TUNINGS[$('violaTuning').value];
-        $('instTitle').textContent = 'Viola caipira';
-        $('instDesc').textContent = `Afinação ${t.name} (${t.notes.join('–')}) com 5 cursos duplos.`;
-        $('flowPill').textContent = `Viola → ${t.name} → ${chordName}`;
-      } else if (inst === 'violao') {
-        $('instTitle').textContent = 'Violão';
-        $('instDesc').textContent = 'Afinação padrão (E–A–D–G–B–E) com diagramas reais de 6 cordas.';
-        $('flowPill').textContent = `Violão → Padrão → ${chordName}`;
-      } else if (inst === 'teclado') {
-        $('instTitle').textContent = 'Teclado';
-        $('instDesc').textContent = 'Duas oitavas interativas com som via Web Audio API.';
-        $('flowPill').textContent = `Teclado → ${$('mode').value === 'scale' ? 'Escala ' + SHORT[rootIdx] : chordName}`;
-      } else if (inst === 'canto') {
-        const k = +$('cantoKey').value;
-        $('instTitle').textContent = 'Canto (1ª e 2ª Voz)';
-        $('instDesc').textContent = 'Abertura vocal para duplas em terças, sextas ou oitavas.';
-        $('flowPill').textContent = `Canto → Tom ${SHORT[k]}`;
-      } else {
-        const tm = $('tunerMode').value === 'string' ? 'Por Corda/Curso' : 'Cromático';
-        const preset = TUNER_PRESETS[$('tunerPreset').value] || TUNER_PRESETS.violao;
-        $('instTitle').textContent = 'Afinador Digital';
-        $('instDesc').textContent = 'Afinador cromático aprimorado (EMA, gate de ruído, estroboscópio e A4 ajustável) e modo por corda/curso.';
-        $('flowPill').textContent = `Afinador → ${tm} (${preset.name})`;
-      }
-    }
-
-    function render() {
-      clearInterval(exerciseTimer);
-      if (inst !== 'afinador') {
-        stopTunerMic();
-        stopSustainedRef();
-      }
-
-      const isCordas = inst === 'viola' || inst === 'violao';
-      const isTeclado = inst === 'teclado';
-      const isCanto = inst === 'canto';
-      const isAfinador = inst === 'afinador';
-      const isStringTuner = isAfinador && $('tunerMode').value === 'string';
-
-      $('instrumentControls').classList.toggle('hidden', isCanto || isAfinador);
-      $('tuningControlWrap').classList.toggle('hidden', inst !== 'viola');
-      $('modeControlWrap').classList.toggle('hidden', !isTeclado);
-      $('cantoControls').classList.toggle('hidden', !isCanto);
-      $('tunerControls').classList.toggle('hidden', !isAfinador);
-      $('tunerPresetWrap').classList.toggle('hidden', !isStringTuner);
-      $('tunerStringSelectWrap').classList.toggle('hidden', !isStringTuner);
-
-      updateHeader();
-
-      if (isCordas) renderStringInstrument();
-      else if (isTeclado) renderTeclado();
-      else if (isCanto) renderCanto();
-      else if (isAfinador) renderAfinador();
     }
 
     document.querySelectorAll('[data-inst]').forEach((btn) => {
@@ -2143,17 +2099,23 @@
     });
 
     ['violaTuning', 'mode', 'root', 'quality', 'cantoKey', 'cantoInterval', 'cantoDirection', 'tunerMode', 'tunerPreset', 'tunerStringSelect', 'tunerA4', 'tunerRefTone'].forEach((id) => {
-      $(id).addEventListener('change', () => {
-        if (id === 'tunerPreset' || id === 'tunerRefTone' || id === 'tunerA4') stopSustainedRef();
-        if (id === 'tunerPreset') {
-          const sel = $('tunerStringSelect');
-          if (sel) sel.value = 'auto';
-        }
-        render();
-      });
+      const el = $(id);
+      if (el) {
+        el.addEventListener('change', () => {
+          if (id === 'tunerPreset' || id === 'tunerRefTone' || id === 'tunerA4') stopSustainedRef();
+          if (id === 'tunerPreset') {
+            const sel = $('tunerStringSelect');
+            if (sel) sel.value = 'auto';
+          }
+          render();
+        });
+      }
     });
 
-    fillSelectors();
+    const playExBtn = $('btnPlayExercise');
+    if (playExBtn) playExBtn.addEventListener('click', playVocalExercise);
+
+    fillRoots();
     render();
   </script>
 </body>
