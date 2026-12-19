@@ -1,0 +1,48 @@
+MINHAS CIFRAS — PACOTE DE CONVERSÃO PARA APK
+
+Este pacote adiciona o empacotamento Android ao repositório existente.
+Ele NÃO contém as cifras: elas continuam nas pastas do seu repositório e
+são copiadas automaticamente para dentro do aplicativo durante a compilação.
+
+REQUISITOS
+- Node.js 22
+- Java JDK 21
+- Android SDK / Android Studio (para compilar localmente)
+- O repositório eldergab/cifras completo
+
+COMO APLICAR
+1. Extraia o conteúdo deste ZIP na raiz do repositório eldergab/cifras.
+2. Confirme que package.json, capacitor.config.json, scripts/ e .github/
+   ficaram na mesma pasta de index.html e indice.json.
+3. No terminal, nessa pasta, execute:
+
+   npm install
+   npm run prepare:web
+   npx cap add android
+   npx cap sync android
+
+4. Para gerar o APK em computador com Android SDK configurado:
+
+   cd android
+   ./gradlew assembleDebug
+
+   O APK será gerado em:
+   android/app/build/outputs/apk/debug/app-debug.apk
+
+GERAR PELO GITHUB ACTIONS
+- Envie os novos arquivos ao GitHub na branch android-apk.
+- Abra a aba Actions do repositório.
+- Execute "Gerar APK Android" (Run workflow), se necessário.
+- Ao terminar, abra a execução e baixe o artefato "Minhas-Cifras-APK".
+
+OFFLINE
+- As cifras e os arquivos estáticos são incluídos no pacote Android.
+- O botão "Offline" existente continua disponível para baixar e guardar
+  as cifras no cache do aplicativo.
+- Favoritos, repertório e tons continuam usando o armazenamento local.
+
+OBSERVAÇÃO
+Este pacote prepara a estrutura e a automação de compilação. O APK final
+só existe depois de executar a compilação Android. A primeira compilação
+precisa de internet para baixar as dependências; depois, o aplicativo
+instalado contém os arquivos do site e as cifras incluídas no repositório.
